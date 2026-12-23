@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог стажировок — Stazhio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f5f7fa;
+            color: #263238;
+        }
+
+        h1 { color: #263b53; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: end;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccd3dc;
+            border-radius: 5px;
+        }
+
+        button, .button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background: #2864b4;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .delete { background: #c0392b; }
+        .secondary { background: #64748b; }
+
+        .success { color: #16803c; }
+        .error { color: #c0392b; }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .muted { color: #687787; }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Каталог стажировок</h1>
+
+    <div class="actions">
+        <a class="button secondary" th:href="@{/}">
+            На главную
+        </a>
+
+        <a class="button" th:href="@{/internships/new}">
+            + Добавить стажировку
+        </a>
+    </div>
+</div>
+
+<p class="success"
+   th:if="${successMessage}"
+   th:text="${successMessage}">
+</p>
+
+<p class="error"
+   th:if="${errorMessage}"
+   th:text="${errorMessage}">
+</p>
+
+<!-- Фильтрация -->
+<div class="card">
+    <h2>Фильтры</h2>
+
+    <form th:action="@{/internships}" method="get" class="filters">
+
+        <div>
+            <label for="companyId">Компания</label><br>
+            <select id="companyId" name="companyId">
+                <option value="">Все компании</option>
+
+                <option th:each="company : ${companies}"
+                        th:value="${company.id}"
+                        th:text="${company.name}"
+                        th:selected="${selectedCompanyId != null
+                            and selectedCompanyId.equals(company.id)}">
+                </option>
+            </select>
+        </div>
+
+        <div>
+            <label for="direction">Направление</label><br>
+            <input id="direction"
+                   type="text"
+                   name="direction"
+                   placeholder="Например, Backend"
+                   th:value="${selectedDirection}">
+        </div>
+
+        <div>
+            <label for="selectionStatus">Статус</label><br>
+            <input id="selectionStatus"
+                   type="text"
+                   name="selectionStatus"
+                   placeholder="Например, Приём заявок"
+                   th:value="${selectedStatus}">
+        </div>
+
+        <button type="submit">Применить</button>
+
+        <a class="button secondary" th:href="@{/internships}">
+            Сбросить
+        </a>
+
+    </form>
+</div>
+
+<!-- Список стажировок -->
+<div th:if="${#lists.isEmpty(internships)}" class="card">
+    Стажировки не найдены.
+</div>
+
+<div th:each="internship : ${internships}" class="card">
+
+    <h2 th:text="${internship.name}">Название стажировки</h2>
+
+    <p>
+        <strong>Компания:</strong>
+        <span th:text="${internship.company.name}"></span>
+    </p>
+
+    <p>
+        <strong>Направление:</strong>
+        <span th:text="${internship.direction}"></span>
+    </p>
+
+    <p>
+        <strong>Начало:</strong>
+        <span th:text="${internship.startDate}"></span>
+    </p>
+
+    <p>
+        <strong>Дедлайн:</strong>
+        <span th:text="${internship.deadline}"></span>
+    </p>
+
+    <p>
+        <strong>Статус:</strong>
+        <span th:text="${internship.selectionStatus}"></span>
+    </p>
+
+    <div class="actions">
+
+        <a class="button"
+           th:href="@{/internships/{id}(id=${internship.id})}">
+            Подробнее
+        </a>
+
+        <a class="button secondary"
+           th:href="@{/internships/{id}/edit(id=${internship.id})}">
+            Редактировать
+        </a>
+
+        <form th:action="@{/internships/{id}/delete(id=${internship.id})}"
+              method="post"
+              onsubmit="return confirm('Удалить эту стажировку?')">
+
+            <button type="submit" class="delete">
+                Удалить
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

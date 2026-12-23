@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Компания — Stazhio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 0 20px;
+            background: #f5f6fa;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .info { margin: 20px 0; }
+
+        a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-right: 8px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            background: #2563eb;
+        }
+
+        .secondary { background: #64748b; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h1 th:text="${company.name}">Название компании</h1>
+
+    <div class="info">
+        <strong>ID:</strong>
+        <span th:text="${company.id}"></span>
+    </div>
+
+    <div class="info">
+        <strong>Веб-сайт:</strong>
+        <a th:href="${company.website}"
+           th:text="${company.website}"
+           target="_blank"
+           rel="noopener noreferrer">
+        </a>
+    </div>
+
+    <a th:href="@{/companies/{id}/edit(id=${company.id})}">
+        Редактировать
+    </a>
+
+    <a class="secondary" th:href="@{/companies}">
+        Назад к списку
+    </a>
+
+</div>
+
+</body>
+</html>

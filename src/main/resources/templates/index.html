@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stazhio — Главная</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background: #f5f7fa;
+            color: #263238;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        h1 {
+            color: #243b55;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #687787;
+            font-size: 17px;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .section-card {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000010;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px #00000018;
+        }
+
+        .section-card h2 {
+            color: #2563eb;
+            margin-top: 0;
+        }
+
+        .section-card p {
+            color: #687787;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .open-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .sections {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Stazhio</h1>
+    <p class="subtitle">
+        Платформа для поиска и управления информацией о стажировках
+    </p>
+</div>
+
+<div class="sections">
+
+    <a class="section-card" th:href="@{/internships}">
+        <h2>Стажировки</h2>
+        <p>
+            Просмотр каталога стажировок, поиск по компаниям,
+            направлениям и статусам отбора, добавление и редактирование записей.
+        </p>
+        <span class="open-link">Перейти к стажировкам</span>
+    </a>
+
+    <a class="section-card" th:href="@{/companies}">
+        <h2>Компании</h2>
+        <p>
+            Просмотр списка IT-компаний, добавление новых компаний,
+            изменение информации и управление записями.
+        </p>
+        <span class="open-link">Перейти к компаниям</span>
+    </a>
+
+    <a class="section-card" th:href="@{/reports}">
+        <h2>Отчёты</h2>
+        <p>
+            Формирование и скачивание Excel-отчётов
+            по компаниям, стажировкам и направлениям.
+        </p>
+        <span class="open-link">Перейти к отчётам</span>
+    </a>
+
+</div>
+
+</body>
+</html>

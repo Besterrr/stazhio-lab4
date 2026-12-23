@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Отчёты — Stazhio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f5f7fa;
+            color: #263238;
+        }
+
+        h1 {
+            color: #243b55;
+            margin: 0;
+        }
+
+        h2 {
+            color: #263b53;
+            margin-top: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .subtitle {
+            color: #687787;
+            margin-top: 10px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .report-description {
+            color: #687787;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 13px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #e9edf5;
+            color: #263b53;
+            font-weight: bold;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .count {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .export-button, .back-button {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .export-button {
+            background: #16803c;
+            color: white;
+        }
+
+        .export-button:hover {
+            background: #126832;
+        }
+
+        .back-button {
+            background: #64748b;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #687787;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .report-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .total {
+            color: #687787;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .report-card {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div>
+        <h1>Отчёты Stazhio</h1>
+        <p class="subtitle">
+            Просмотр аналитических данных и экспорт в Excel
+        </p>
+    </div>
+
+    <a class="back-button" th:href="@{/}">
+        На главную
+    </a>
+</div>
+
+
+<!-- Отчёт 1: Компании -->
+
+<div class="report-card">
+
+    <h2>Отчёт по компаниям</h2>
+
+    <p class="report-description">
+        Список зарегистрированных компаний с их идентификаторами
+        и адресами веб-сайтов.
+    </p>
+
+    <div th:if="${#lists.isEmpty(companiesReport)}" class="empty">
+        Компаний пока нет.
+    </div>
+
+    <div class="table-wrapper"
+         th:unless="${#lists.isEmpty(companiesReport)}">
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название компании</th>
+                <th>Веб-сайт</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="company : ${companiesReport}">
+                <td th:text="${company.id}"></td>
+                <td th:text="${company.name}"></td>
+                <td>
+                    <a th:if="${company.website != ''}"
+                       th:href="${company.website}"
+                       th:text="${company.website}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                    </a>
+
+                    <span th:if="${company.website == ''}">
+                        Не указан
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="report-footer">
+        <span class="total">
+            Всего компаний:
+            <strong th:text="${#lists.size(companiesReport)}"></strong>
+        </span>
+
+        <a class="export-button" th:href="@{/reports/companies}">
+            Экспорт в Excel
+        </a>
+    </div>
+
+</div>
+
+
+<!-- Отчёт 2: Стажировки по компаниям -->
+
+<div class="report-card">
+
+    <h2>Количество стажировок по компаниям</h2>
+
+    <p class="report-description">
+        Сводная информация о количестве стажировок,
+        сгруппированная по компаниям.
+    </p>
+
+    <div th:if="${#lists.isEmpty(internshipsByCompanyReport)}"
+         class="empty">
+        Данных о стажировках пока нет.
+    </div>
+
+    <div class="table-wrapper"
+         th:unless="${#lists.isEmpty(internshipsByCompanyReport)}">
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID компании</th>
+                <th>Название компании</th>
+                <th>Количество стажировок</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="item : ${internshipsByCompanyReport}">
+                <td th:text="${item.companyId != null
+                    ? item.companyId : '—'}"></td>
+
+                <td th:text="${item.companyName}"></td>
+
+                <td class="count" th:text="${item.count}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="report-footer">
+        <span class="total">
+            Компаний в отчёте:
+            <strong th:text="${#lists.size(internshipsByCompanyReport)}"></strong>
+        </span>
+
+        <a class="export-button"
+           th:href="@{/reports/internships-by-company}">
+            Экспорт в Excel
+        </a>
+    </div>
+
+</div>
+
+
+<!-- Отчёт 3: Стажировки по направлениям -->
+
+<div class="report-card">
+
+    <h2>Стажировки по направлениям и статусам</h2>
+
+    <p class="report-description">
+        Распределение стажировок по профессиональным направлениям
+        и текущим статусам отбора.
+    </p>
+
+    <div th:if="${#lists.isEmpty(internshipsByDirectionReport)}"
+         class="empty">
+        Данных о стажировках пока нет.
+    </div>
+
+    <div class="table-wrapper"
+         th:unless="${#lists.isEmpty(internshipsByDirectionReport)}">
+
+        <table>
+            <thead>
+            <tr>
+                <th>Направление</th>
+                <th>Статус отбора</th>
+                <th>Количество стажировок</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="item : ${internshipsByDirectionReport}">
+                <td th:text="${item.direction}"></td>
+                <td th:text="${item.status}"></td>
+                <td class="count" th:text="${item.count}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="report-footer">
+        <span class="total">
+            Групп в отчёте:
+            <strong th:text="${#lists.size(internshipsByDirectionReport)}"></strong>
+        </span>
+
+        <a class="export-button"
+           th:href="@{/reports/internships-by-direction}">
+            Экспорт в Excel
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

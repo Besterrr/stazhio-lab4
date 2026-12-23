@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Стажировка — Stazhio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f5f7fa;
+            color: #263238;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccd3dc;
+            border-radius: 5px;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 5px;
+            background: #2864b4;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .secondary { background: #64748b; }
+        .error { color: #c0392b; font-size: 14px; }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1 th:text="${internship.id == null
+        ? 'Добавление стажировки'
+        : 'Редактирование стажировки'}">
+    </h1>
+
+    <form th:object="${internship}"
+          th:action="${internship.id == null}
+            ? @{/internships}
+            : @{/internships/{id}(id=${internship.id})}"
+          method="post">
+
+        <div th:if="${#fields.hasGlobalErrors()}" class="error">
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}">
+            </p>
+        </div>
+
+        <label for="name">Название стажировки</label>
+        <input id="name" type="text" th:field="*{name}">
+
+        <p class="error" th:errors="*{name}"></p>
+
+        <label for="direction">Направление</label>
+        <input id="direction" type="text" th:field="*{direction}">
+
+        <p class="error" th:errors="*{direction}"></p>
+
+        <label for="startDate">Дата начала</label>
+        <input id="startDate" type="date" th:field="*{startDate}">
+
+        <p class="error" th:errors="*{startDate}"></p>
+
+        <label for="deadline">Дедлайн</label>
+        <input id="deadline" type="date" th:field="*{deadline}">
+
+        <p class="error" th:errors="*{deadline}"></p>
+
+        <label for="selectionStatus">Статус отбора</label>
+        <input id="selectionStatus"
+               type="text"
+               th:field="*{selectionStatus}"
+               placeholder="Например, Приём заявок">
+
+        <p class="error" th:errors="*{selectionStatus}"></p>
+
+        <label for="company">Компания</label>
+
+        <select id="company" th:field="*{company.id}">
+            <option value="">Выберите компанию</option>
+
+            <option th:each="company : ${companies}"
+                    th:value="${company.id}"
+                    th:text="${company.name}">
+            </option>
+        </select>
+
+        <p class="error" th:errors="*{company}"></p>
+
+        <button type="submit">Сохранить</button>
+
+        <a class="secondary" th:href="@{/internships}">
+            Отмена
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

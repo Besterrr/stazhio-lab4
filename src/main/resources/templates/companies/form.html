@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Компания — Stazhio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 0 20px;
+            background: #f5f6fa;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button { background: #2563eb; color: white; }
+        a { background: #64748b; color: white; }
+
+        .error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <h1 th:text="${company.id == null}
+        ? 'Добавление компании'
+        : 'Редактирование компании'">
+        Компания
+    </h1>
+
+    <form th:object="${company}"
+          th:action="${company.id == null}
+            ? @{/companies}
+            : @{/companies/{id}(id=${company.id})}"
+          method="post">
+
+        <label for="name">Название компании</label>
+        <input id="name"
+               type="text"
+               th:field="*{name}"
+               placeholder="Например, Яндекс">
+
+        <div class="error"
+             th:if="${#fields.hasErrors('name')}"
+             th:errors="*{name}">
+        </div>
+
+        <label for="website">Веб-сайт</label>
+        <input id="website"
+               type="text"
+               th:field="*{website}"
+               placeholder="https://example.com">
+
+        <div class="error"
+             th:if="${#fields.hasErrors('website')}"
+             th:errors="*{website}">
+        </div>
+
+        <button type="submit">Сохранить</button>
+
+        <a th:href="@{/companies}">Отмена</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

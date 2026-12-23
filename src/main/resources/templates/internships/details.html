@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Информация о стажировке — Stazhio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: #f5f7fa;
+            color: #263238;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .info {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            margin: 15px 10px 0 0;
+            border-radius: 5px;
+            background: #2864b4;
+            color: white;
+            text-decoration: none;
+        }
+
+        .secondary { background: #64748b; }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1 th:text="${internship.name}">
+        Название стажировки
+    </h1>
+
+    <div class="info">
+        <strong>Компания:</strong>
+        <span th:text="${internship.company.name}"></span>
+    </div>
+
+    <div class="info">
+        <strong>Сайт компании:</strong>
+
+        <a th:href="${internship.company.website}"
+           th:text="${internship.company.website}"
+           target="_blank"
+           rel="noopener noreferrer">
+        </a>
+    </div>
+
+    <div class="info">
+        <strong>Направление:</strong>
+        <span th:text="${internship.direction}"></span>
+    </div>
+
+    <div class="info">
+        <strong>Дата начала:</strong>
+        <span th:text="${internship.startDate}"></span>
+    </div>
+
+    <div class="info">
+        <strong>Дедлайн:</strong>
+        <span th:text="${internship.deadline}"></span>
+    </div>
+
+    <div class="info">
+        <strong>Статус отбора:</strong>
+        <span th:text="${internship.selectionStatus}"></span>
+    </div>
+
+
+    <div class="info">
+        <h3>Этапы отбора</h3>
+
+        <div th:if="${#lists.isEmpty(internship.selectionStages)}">
+            <p>Этапы отбора пока не указаны.</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(internship.selectionStages)}">
+            <div th:each="stage : ${internship.selectionStages}"
+                 style="padding: 10px 0; border-bottom: 1px solid #eee;">
+
+                <strong th:text="${stage.name}">Название этапа</strong>
+
+                <div>
+                    Дата проведения:
+                    <span th:text="${stage.date}">2026-12-16</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <a class="button"
+       th:href="@{/internships/{id}/edit(id=${internship.id})}">
+        Редактировать
+    </a>
+
+    <a class="button secondary"
+       th:href="@{/internships}">
+        Назад к каталогу
+    </a>
+
+</div>
+
+</body>
+</html>
